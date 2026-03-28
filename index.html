@@ -1,0 +1,1793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reanool — Effortless Style, Every Day</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #F9F5F0;
+    --sand: #EDE8DF;
+    --warm-brown: #8B6F5E;
+    --deep: #1C1714;
+    --accent: #C4956A;
+    --accent-light: #E8D5C0;
+    --soft-gray: #9B9189;
+    --white: #FFFFFF;
+    --font-display: 'Cormorant Garamond', serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--cream);
+    color: var(--deep);
+    overflow-x: hidden;
+  }
+
+  /* ── ANNOUNCEMENT BAR ── */
+  .announce {
+    background: var(--deep);
+    color: var(--cream);
+    text-align: center;
+    padding: 10px 20px;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 400;
+  }
+
+  /* ── NAVBAR ── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(249,245,240,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--sand);
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 70px;
+  }
+
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    color: var(--deep);
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--deep);
+    text-decoration: none;
+    font-weight: 400;
+    transition: color 0.2s;
+    position: relative;
+  }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -3px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: var(--accent);
+    transition: width 0.3s;
+  }
+
+  .nav-links a:hover::after { width: 100%; }
+  .nav-links a:hover { color: var(--accent); }
+
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .nav-actions button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 18px;
+    color: var(--deep);
+    transition: color 0.2s;
+  }
+
+  .nav-actions button:hover { color: var(--accent); }
+
+  .cart-btn {
+    background: var(--deep) !important;
+    color: var(--cream) !important;
+    border: none;
+    padding: 10px 20px;
+    font-family: var(--font-body);
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s;
+    border-radius: 2px;
+  }
+
+  .cart-btn:hover { background: var(--accent) !important; }
+
+  /* ── HERO ── */
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 88vh;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    background: var(--sand);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 70px;
+    position: relative;
+  }
+
+  .hero-tag {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 24px;
+    font-weight: 400;
+  }
+
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(52px, 6vw, 88px);
+    font-weight: 300;
+    line-height: 1.05;
+    color: var(--deep);
+    margin-bottom: 28px;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-sub {
+    font-size: 15px;
+    color: var(--soft-gray);
+    line-height: 1.7;
+    max-width: 380px;
+    margin-bottom: 48px;
+    font-weight: 300;
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--deep);
+    color: var(--cream);
+    border: none;
+    padding: 16px 36px;
+    font-family: var(--font-body);
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.25s;
+    text-decoration: none;
+    display: inline-block;
+    border-radius: 2px;
+  }
+
+  .btn-primary:hover { background: var(--accent); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--deep);
+    border: 1px solid var(--deep);
+    padding: 15px 36px;
+    font-family: var(--font-body);
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.25s;
+    text-decoration: none;
+    display: inline-block;
+    border-radius: 2px;
+  }
+
+  .btn-outline:hover { background: var(--deep); color: var(--cream); }
+
+  .hero-stats {
+    display: flex;
+    gap: 40px;
+    margin-top: 60px;
+    padding-top: 40px;
+    border-top: 1px solid rgba(28,23,20,0.12);
+  }
+
+  .stat-num {
+    font-family: var(--font-display);
+    font-size: 32px;
+    font-weight: 400;
+    color: var(--deep);
+  }
+
+  .stat-label {
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--soft-gray);
+    margin-top: 4px;
+  }
+
+  .hero-right {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-img-main {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 8s ease;
+  }
+
+  .hero-right:hover .hero-img-main { transform: scale(1.04); }
+
+  .hero-badge {
+    position: absolute;
+    bottom: 40px;
+    right: 40px;
+    background: var(--white);
+    padding: 20px 24px;
+    border-radius: 4px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+    text-align: center;
+  }
+
+  .hero-badge-sale {
+    font-family: var(--font-display);
+    font-size: 36px;
+    font-weight: 500;
+    color: var(--accent);
+    display: block;
+  }
+
+  .hero-badge-text {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--soft-gray);
+  }
+
+  /* ── TRUST BAR ── */
+  .trust-bar {
+    background: var(--deep);
+    padding: 24px 40px;
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+    flex-wrap: wrap;
+  }
+
+  .trust-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--cream);
+  }
+
+  .trust-icon {
+    font-size: 18px;
+    opacity: 0.8;
+  }
+
+  .trust-text {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-weight: 400;
+    opacity: 0.85;
+  }
+
+  /* ── SECTION HEADER ── */
+  .section-header {
+    text-align: center;
+    margin-bottom: 50px;
+  }
+
+  .section-tag {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+    font-weight: 400;
+  }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(36px, 4vw, 56px);
+    font-weight: 300;
+    color: var(--deep);
+    line-height: 1.1;
+  }
+
+  .section-title em { font-style: italic; color: var(--accent); }
+
+  /* ── CATEGORIES ── */
+  .categories {
+    padding: 80px 40px;
+    background: var(--cream);
+  }
+
+  .cat-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+
+  .cat-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 4px;
+    cursor: pointer;
+    aspect-ratio: 3/4;
+    background: var(--sand);
+  }
+
+  .cat-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+    display: block;
+  }
+
+  .cat-card:hover img { transform: scale(1.08); }
+
+  .cat-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 20px 16px;
+    background: linear-gradient(transparent, rgba(28,23,20,0.75));
+    color: var(--white);
+  }
+
+  .cat-name {
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 400;
+    letter-spacing: 1px;
+  }
+
+  .cat-count {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    opacity: 0.8;
+    margin-top: 4px;
+  }
+
+  .cat-card.featured {
+    grid-row: span 2;
+    aspect-ratio: auto;
+  }
+
+  .cat-card.featured .cat-name { font-size: 28px; }
+
+  /* ── PRODUCTS ── */
+  .products-section {
+    padding: 80px 40px;
+    background: var(--white);
+  }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+
+  .product-card {
+    background: var(--cream);
+    border-radius: 4px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+    position: relative;
+  }
+
+  .product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 48px rgba(28,23,20,0.1);
+  }
+
+  .product-img-wrap {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 3/4;
+    background: var(--sand);
+  }
+
+  .product-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+    display: block;
+  }
+
+  .product-card:hover .product-img-wrap img { transform: scale(1.06); }
+
+  .product-badge {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    background: var(--accent);
+    color: var(--white);
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 5px 10px;
+    border-radius: 2px;
+    font-weight: 500;
+  }
+
+  .product-badge.new { background: var(--deep); }
+  .product-badge.sale { background: #B85C50; }
+
+  .product-actions {
+    position: absolute;
+    bottom: 14px;
+    left: 50%;
+    transform: translateX(-50%) translateY(10px);
+    opacity: 0;
+    transition: all 0.3s;
+    white-space: nowrap;
+  }
+
+  .product-card:hover .product-actions {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  .quick-add {
+    background: var(--deep);
+    color: var(--cream);
+    border: none;
+    padding: 10px 20px;
+    font-family: var(--font-body);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: background 0.2s;
+  }
+
+  .quick-add:hover { background: var(--accent); }
+
+  .product-info {
+    padding: 16px 16px 20px;
+  }
+
+  .product-name {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--deep);
+    margin-bottom: 6px;
+    line-height: 1.4;
+  }
+
+  .product-price {
+    font-family: var(--font-display);
+    font-size: 18px;
+    color: var(--deep);
+    font-weight: 400;
+  }
+
+  .product-price .original {
+    font-size: 13px;
+    color: var(--soft-gray);
+    text-decoration: line-through;
+    margin-right: 8px;
+  }
+
+  .product-price .sale-price { color: #B85C50; }
+
+  .product-colors {
+    display: flex;
+    gap: 5px;
+    margin-top: 8px;
+  }
+
+  .color-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 1px solid rgba(0,0,0,0.15);
+  }
+
+  .stars {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 6px;
+  }
+
+  .star { color: var(--accent); font-size: 11px; }
+  .review-count { font-size: 11px; color: var(--soft-gray); }
+
+  /* ── BANNER ── */
+  .promo-banner {
+    background: var(--sand);
+    padding: 80px 40px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  .banner-img {
+    width: 100%;
+    height: 500px;
+    object-fit: cover;
+    display: block;
+    border-radius: 4px 0 0 4px;
+  }
+
+  .banner-content {
+    background: var(--deep);
+    padding: 70px 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-radius: 0 4px 4px 0;
+  }
+
+  .banner-tag {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 20px;
+  }
+
+  .banner-title {
+    font-family: var(--font-display);
+    font-size: 52px;
+    font-weight: 300;
+    color: var(--cream);
+    line-height: 1.1;
+    margin-bottom: 20px;
+  }
+
+  .banner-title em { font-style: italic; color: var(--accent); }
+
+  .banner-desc {
+    font-size: 14px;
+    color: rgba(249,245,240,0.6);
+    line-height: 1.8;
+    margin-bottom: 36px;
+    font-weight: 300;
+  }
+
+  .countdown {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 36px;
+  }
+
+  .count-block {
+    text-align: center;
+    background: rgba(255,255,255,0.08);
+    padding: 14px 18px;
+    border-radius: 4px;
+    min-width: 64px;
+  }
+
+  .count-num {
+    font-family: var(--font-display);
+    font-size: 32px;
+    font-weight: 400;
+    color: var(--cream);
+    display: block;
+  }
+
+  .count-label {
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(249,245,240,0.5);
+    margin-top: 4px;
+  }
+
+  /* ── SWIMWEAR SECTION ── */
+  .swim-section {
+    padding: 80px 40px;
+    background: #EEF4F7;
+  }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials {
+    padding: 80px 40px;
+    background: var(--cream);
+  }
+
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .review-card {
+    background: var(--white);
+    padding: 32px;
+    border-radius: 4px;
+    border: 1px solid var(--sand);
+  }
+
+  .review-stars { display: flex; gap: 4px; margin-bottom: 16px; }
+  .review-star { color: var(--accent); font-size: 14px; }
+
+  .review-text {
+    font-size: 14px;
+    color: var(--deep);
+    line-height: 1.7;
+    margin-bottom: 20px;
+    font-weight: 300;
+    font-style: italic;
+    font-family: var(--font-display);
+    font-size: 16px;
+  }
+
+  .reviewer {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .reviewer-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--accent-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-size: 16px;
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .reviewer-name {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--deep);
+  }
+
+  .reviewer-loc {
+    font-size: 11px;
+    color: var(--soft-gray);
+    margin-top: 2px;
+  }
+
+  /* ── NEWSLETTER ── */
+  .newsletter {
+    background: var(--deep);
+    padding: 80px 40px;
+    text-align: center;
+  }
+
+  .newsletter-title {
+    font-family: var(--font-display);
+    font-size: 48px;
+    font-weight: 300;
+    color: var(--cream);
+    margin-bottom: 16px;
+  }
+
+  .newsletter-title em { font-style: italic; color: var(--accent); }
+
+  .newsletter-sub {
+    font-size: 14px;
+    color: rgba(249,245,240,0.6);
+    margin-bottom: 36px;
+    font-weight: 300;
+  }
+
+  .newsletter-form {
+    display: flex;
+    max-width: 480px;
+    margin: 0 auto;
+    gap: 0;
+  }
+
+  .newsletter-form input {
+    flex: 1;
+    padding: 16px 20px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-right: none;
+    color: var(--cream);
+    font-family: var(--font-body);
+    font-size: 13px;
+    outline: none;
+    border-radius: 2px 0 0 2px;
+  }
+
+  .newsletter-form input::placeholder { color: rgba(249,245,240,0.35); }
+
+  .newsletter-form button {
+    background: var(--accent);
+    color: var(--white);
+    border: none;
+    padding: 16px 28px;
+    font-family: var(--font-body);
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s;
+    border-radius: 0 2px 2px 0;
+  }
+
+  .newsletter-form button:hover { background: var(--warm-brown); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #141210;
+    padding: 60px 40px 30px;
+    color: rgba(249,245,240,0.6);
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 48px;
+    max-width: 1300px;
+    margin: 0 auto 48px;
+  }
+
+  .footer-brand .nav-logo { color: var(--cream); font-size: 24px; display: block; margin-bottom: 16px; }
+
+  .footer-desc {
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 24px;
+    font-weight: 300;
+  }
+
+  .footer-social {
+    display: flex;
+    gap: 12px;
+  }
+
+  .social-btn {
+    width: 36px;
+    height: 36px;
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: rgba(249,245,240,0.6);
+    text-decoration: none;
+  }
+
+  .social-btn:hover { background: var(--accent); border-color: var(--accent); color: white; }
+
+  .footer-col h4 {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--cream);
+    font-weight: 500;
+    margin-bottom: 20px;
+  }
+
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 10px; }
+  .footer-col ul li a {
+    font-size: 13px;
+    color: rgba(249,245,240,0.55);
+    text-decoration: none;
+    transition: color 0.2s;
+    font-weight: 300;
+  }
+  .footer-col ul li a:hover { color: var(--accent); }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1300px;
+    margin: 0 auto;
+    font-size: 12px;
+  }
+
+  .payment-icons { display: flex; gap: 10px; font-size: 20px; opacity: 0.5; }
+
+  /* ── LOAD MORE ── */
+  .load-more-wrap { text-align: center; margin-top: 48px; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-left > * {
+    animation: fadeUp 0.7s ease forwards;
+    opacity: 0;
+  }
+
+  .hero-left .hero-tag { animation-delay: 0.1s; }
+  .hero-left .hero-title { animation-delay: 0.2s; }
+  .hero-left .hero-sub { animation-delay: 0.3s; }
+  .hero-left .hero-btns { animation-delay: 0.4s; }
+  .hero-left .hero-stats { animation-delay: 0.5s; }
+
+  /* ── TABS ── */
+  .filter-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+  }
+
+  .filter-tab {
+    background: none;
+    border: 1px solid var(--sand);
+    padding: 8px 22px;
+    font-family: var(--font-body);
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 30px;
+    transition: all 0.2s;
+    color: var(--soft-gray);
+  }
+
+  .filter-tab:hover, .filter-tab.active {
+    background: var(--deep);
+    border-color: var(--deep);
+    color: var(--cream);
+  }
+
+  .hidden { display: none !important; }
+
+  /* ── SIZE GUIDE STRIP ── */
+  .size-strip {
+    background: var(--accent-light);
+    padding: 20px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+
+  .size-strip p {
+    font-size: 13px;
+    color: var(--deep);
+    font-weight: 400;
+  }
+
+  .size-strip strong { font-weight: 500; }
+
+  .size-link {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--deep);
+    text-decoration: underline;
+    cursor: pointer;
+    font-weight: 500;
+  }
+
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { height: 400px; }
+    .cat-grid { grid-template-columns: repeat(2, 1fr); }
+    .products-grid { grid-template-columns: repeat(2, 1fr); }
+    .promo-banner { grid-template-columns: 1fr; }
+    .banner-img { height: 300px; border-radius: 4px 4px 0 0; }
+    .banner-content { border-radius: 0 0 4px 4px; padding: 40px; }
+    .reviews-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ANNOUNCEMENT -->
+<div class="announce">✦ Free shipping on orders over $60 &nbsp;|&nbsp; New arrivals every week &nbsp;|&nbsp; Size XS–6X available ✦</div>
+
+<!-- NAVBAR -->
+<nav>
+  <a href="#" class="nav-logo">Reanool</a>
+  <ul class="nav-links">
+    <li><a href="#new-in">New In</a></li>
+    <li><a href="#dresses">Dresses</a></li>
+    <li><a href="#tops">Tops</a></li>
+    <li><a href="#bottoms">Bottoms</a></li>
+    <li><a href="#swimwear">Swimwear</a></li>
+    <li><a href="#sale">Sale</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button title="Search">🔍</button>
+    <button title="Wishlist">♡</button>
+    <button class="cart-btn">Cart (0)</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <p class="hero-tag">Spring / Summer Collection 2025</p>
+    <h1 class="hero-title">Dress for the<br><em>Woman You Are</em></h1>
+    <p class="hero-sub">Effortless styles for every occasion — from breezy boho dresses to sleek evening looks. Sizes XS through 6X, because style has no limits.</p>
+    <div class="hero-btns">
+      <a href="#new-in" class="btn-primary">Shop New Arrivals</a>
+      <a href="#categories" class="btn-outline">Browse Categories</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">200+</div>
+        <div class="stat-label">Styles Available</div>
+      </div>
+      <div>
+        <div class="stat-num">XS–6X</div>
+        <div class="stat-label">All Sizes</div>
+      </div>
+      <div>
+        <div class="stat-num">4.8★</div>
+        <div class="stat-label">Customer Rating</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img class="hero-img-main" src="https://reanool.com/cdn/shop/files/32575DFD-5AA2-A8F6-68C0-881D656D9440.jpg?v=1772700284&width=1200" alt="Reanool Fashion">
+    <div class="hero-badge">
+      <span class="hero-badge-sale">30%</span>
+      <span class="hero-badge-text">Off Sale Items</span>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-item"><span class="trust-icon">🚚</span><span class="trust-text">Free shipping over $60</span></div>
+  <div class="trust-item"><span class="trust-icon">↩</span><span class="trust-text">Easy 30-day returns</span></div>
+  <div class="trust-item"><span class="trust-icon">🔒</span><span class="trust-text">Secure checkout</span></div>
+  <div class="trust-item"><span class="trust-icon">👗</span><span class="trust-text">Sizes XS to 6X</span></div>
+  <div class="trust-item"><span class="trust-icon">⭐</span><span class="trust-text">4.8 star rating</span></div>
+</div>
+
+<!-- SIZE STRIP -->
+<div class="size-strip">
+  <p><strong>Not sure about your size?</strong> We carry XS through 6X — inclusive sizing on every style.</p>
+  <span class="size-link">View Size Guide →</span>
+</div>
+
+<!-- CATEGORIES -->
+<section class="categories" id="categories">
+  <div class="section-header">
+    <p class="section-tag">Shop by Style</p>
+    <h2 class="section-title">Find Your <em>Look</em></h2>
+  </div>
+  <div class="cat-grid">
+    <div class="cat-card featured">
+      <img src="https://reanool.com/cdn/shop/files/0E1D336F-5A24-AE9D-41FA-2CE6F074AA07.jpg?v=1772700340&width=800" alt="Dresses">
+      <div class="cat-overlay">
+        <div class="cat-name">Dresses</div>
+        <div class="cat-count">Midi · Maxi · Mini</div>
+      </div>
+    </div>
+    <div class="cat-card">
+      <img src="https://reanool.com/cdn/shop/files/2670F813-0F9D-69A8-C389-E8CB52816DF7.jpg?v=1772700129&width=600" alt="Blouses & Tops">
+      <div class="cat-overlay">
+        <div class="cat-name">Tops & Blouses</div>
+        <div class="cat-count">Boho · Classic · Casual</div>
+      </div>
+    </div>
+    <div class="cat-card">
+      <img src="https://reanool.com/cdn/shop/files/32575DFD-5AA2-A8F6-68C0-881D656D9440.jpg?v=1772700284&width=600" alt="Swimwear">
+      <div class="cat-overlay">
+        <div class="cat-name">Swimwear</div>
+        <div class="cat-count">Swim Dresses · Cover-Ups</div>
+      </div>
+    </div>
+    <div class="cat-card">
+      <img src="https://reanool.com/cdn/shop/files/FAAC19C2-FE0D-C3C8-DCF7-C65E1B3D7643.jpg?v=1772700142&width=600" alt="Bottoms">
+      <div class="cat-overlay">
+        <div class="cat-name">Bottoms</div>
+        <div class="cat-count">Jeans · Skirts · Pants</div>
+      </div>
+    </div>
+    <div class="cat-card">
+      <img src="https://reanool.com/cdn/shop/files/5B4A9BAB-420A-C5BA-2A26-7123A92C934B.jpg?v=1772700128&width=600" alt="Skirts">
+      <div class="cat-overlay">
+        <div class="cat-name">Skirts</div>
+        <div class="cat-count">Midi · Mini · Maxi</div>
+      </div>
+    </div>
+    <div class="cat-card">
+      <img src="https://reanool.com/cdn/shop/files/AB873403-F1F1-F99C-D641-324CEDDDB401.jpg?v=1772700174&width=600" alt="Boho">
+      <div class="cat-overlay">
+        <div class="cat-name">Boho Style</div>
+        <div class="cat-count">Prints · Earthy · Free</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEW IN -->
+<section class="products-section" id="new-in">
+  <div class="section-header">
+    <p class="section-tag">Just Arrived</p>
+    <h2 class="section-title">New <em>This Week</em></h2>
+  </div>
+
+  <div class="filter-tabs">
+    <button class="filter-tab active" onclick="filterProducts('all', this)">All</button>
+    <button class="filter-tab" onclick="filterProducts('dresses', this)">Dresses</button>
+    <button class="filter-tab" onclick="filterProducts('tops', this)">Tops</button>
+    <button class="filter-tab" onclick="filterProducts('bottoms', this)">Bottoms</button>
+    <button class="filter-tab" onclick="filterProducts('swim', this)">Swimwear</button>
+  </div>
+
+  <div class="products-grid" id="products-grid">
+
+    <!-- EXISTING PRODUCTS FROM STORE -->
+    <div class="product-card" data-cat="dresses">
+      <div class="product-img-wrap">
+        <img src="https://reanool.com/cdn/shop/files/0E1D336F-5A24-AE9D-41FA-2CE6F074AA07.jpg?v=1772700340&width=600" alt="Bloom Dress" loading="lazy">
+        <span class="product-badge new">New</span>
+        <div class="product-actions"><button class="quick-add">Quick Add</button></div>
+      </div>
+      <div class="product-info">
+        <div class="stars"><span class="star">★★★★★</span><span class="review-count">(24)</span></div>
+        <p class="product-name">Bloom Dress — Ditsy Floral Elastic Waist</p>
+        <div class="product-price">$43.96</div>
+        <div class="product-colors">
+          <span class="color-dot" style="background:#E8D5C0"></span>
+          <span class="color-dot" style="background:#9FB5C4"></span>
+          <span class="color-dot" style="background:#C4A882"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-cat="dresses">
+      <div class="product-img-wrap">
+        <img src="https://reanool.com/cdn/shop/files/DCC42C21-251E-B785-D8CF-53541C38C724.jpg?v=1772700331&width=600" alt="Waffle Knit Dress" loading="lazy">
+        <span class="product-badge sale">Sale</span>
+        <div class="product-actions"><button class="quick-add">Quick Add</button></div>
+      </div>
+      <div class="product-info">
+        <div class="stars"><span class="star">★★★★★</span><span class="review-count">(18)</span></div>
+        <p class="product-name">Asymmetrical Neck Waffle Knit Tie Knot Dress</p>
+        <div class="product-price"><span class="original">$32.00</span><span class="sale-price">$24.95</span></div>
+        <div class="product-colors">
+          <span class="color-dot" style="background:#C4956A"></span>
+          <span class="color-dot" style="background:#6B7C6B"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-cat="dresses">
+      <div class="product-img-wrap">
+        <img src="https://reanool.com/cdn/shop/files/CA803090-268F-9F9F-B58A-21283F4C2F37.jpg?v=1772700299&width=600" alt="Flutter Sleeve Dress" loading="lazy">
+        <div class="product-actions"><button class="quick-add">Quick Add</button></div>
+      </div>
+      <div class="product-info">
+        <div class="stars"><span class="star">★★★★☆</span><span class="review-count">(31)</span></div>
+        <p class="product-name">Bandana Print Surplice Neck Flutter Sleeve Dress</p>
+        <div class="product-price">$43.96</div>
+        <div class="product-colors">
+          <span class="color-dot" style="background:#D4A5A0"></span>
+          <span class="color-dot" style="background:#7A9FB0"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-cat="dresses">
+      <div class="product-img-wrap">
+        <img src="https://reanool.com/cdn/shop/files/66F951FF-608F-0D8D-BDC6-C4C28C55690D.jpg?v=1772700294&width=600" alt="Floral Midi Dress" loading="lazy">
+        <span class="product-badge">Bestseller</span>
+        <div class="product-actions"><button class="quick-add">Quick Add</button></div>
+      </div>
+      <div class="product-info">
+        <div class="stars"><span class="star">★★★★★</span><span class="review-count">(47)</span></div>
+        <p class="product-name">Bold Floral Print Pockets Midi Dress</p>
+        <div class="product-price">$29.37</div>
+        <div class="product-colors">
+          <span class="color-dot" style="background:#B87333"></span>
+          <span class="color-dot" style="background:#556B8B"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-cat="dresses">
+      <div class="product-img-wrap">
+        <img src="https://reanool.com/cdn/shop/files/5BFF8722-E4F3-ABAD-0411-FFB9033B3247.jpg?v=1772700324&width=600" alt="Boho Floral Midi" loading="lazy">
+        <span class="product-badge new">New</span>
+        <div class="product-actions"><button class="quick-add">Quick Add</button></div>
+      </div>
+      <div class="product-info">
+        <div class="stars"><span class="star">★★★★★</span><span class="review-count">(12)</span></div>
+        <p class="product-name">Boho Floral Drawstring Pockets Midi Dress</p>
+        <div class="product-price">$24.95</div>
+        <div class="product-colors">
+          <span class="color-dot" style="background:#A0856C"></span>
+          <span class="color-dot" style="background:#8B9E7A"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-cat="dresses">
+      <div class="product-img-wrap">
+        <img src="https://reanool.com/cdn/shop/files/9E87BBB8-D31F-EE42-4F6E-F2A3922FC28F.jpg?v=1772700303&width=600" alt="Boho Midi Dress" loading="lazy">
+        <div class="product-actions"><button class="quick-add">Quick Add</button></div>
+      </div>
+      <div class="product-info">
+        <div class="stars"><span class="star">★★★★☆</span><span class="review-count">(9)</span></div>
+        <p class="product-name">Boho Print Shoulder Tie Midi Dress</p>
+        <div class="product-price">$29.37</div>
+        <div class="product-colors">
+          <span class="color-dot" style="background:#C4956A"></span>
+          <span class="color-dot" style="background:#6B7C6B"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-cat="dresses">
+      <div class="product-img-wrap">
+        <img src="https://reanool.com/cdn/shop/files/6BBFA96E-684C-D96E-7D62-329D4DEF634D.jpg?v=1772700343&width=600" alt="Cable Knit Dress" loading="lazy">
+        <span class="product-badge new">New</span>
+        <div class="product-actions"><button class="quick-add">Quick Add</button></div>
+      </div>
+      <div class="product-info">
+        <div class="stars"><span class="star">★★★★★</span><span class="review-count">(22)</span></div>
+        <p class="product-name">Cable Knit Fit-and-Flare Midi Sweater Dress</p>
+        <div class="product-price">$29.55</div>
+        <div class="product-colors">
+          <span class="color-dot" style="background:#8B6F5E"></span>
+          <span class="color-dot" style="background:#2C2C2A"></span>
+          <span class="color-dot" style="background:#E8D5C0"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-cat="tops">
+      <div class="product-img-wrap">
+        <img src="https://reanool.com/cdn/shop/files/2670F813-0F9D-69A8-C389-E8CB52816DF7.jpg?v=1772700129&width=600" alt="Abstract Print Blouse" loading="lazy">
+        <div class="product-actions"><button class="quick-add">Quick Add</button></div>
+      </div>
+      <div class="product-info">
+        <div class="stars"><span class="star">★★★★☆</span><span class="review-count">(15)</span></div>
+        <p class="product-name">Abstract Print Tab Sleeve Blouse</p>
+        <div class="product-price">$33.95</div>
+        <div class="product-colors">
+          <span class="color-dot" style="background:#7A9FB0"></span>
+          <span class="color-dot" style="background:#D4A5A0"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-cat="tops">
+      <div class="product-img-wrap">
+        <img src="https://reanool.com/cdn/shop/files/774321AA-5428-283D-1650-C6B41CCA2505.jpg?v=1772700204&width=600" alt="Asymmetrical Blouse" loading="lazy">
+        <div class="product-actions"><button class="quick-add">Quick Add</button></div>
+      </div>
+      <div class="product-info">
+        <div class="stars"><span class="star">★★★★★</span><span class="review-count">(28)</span></div>
+        <p class="product-name">Asymmetrical Collar Textured Plain Blouse</p>
+        <div class="product-price">$33.95</div>
+        <div class="product-colors">
+          <span class="color-dot" style="background:#F9F5F0"></span>
+          <span class="color-dot" style="background:#1C1714"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-cat="tops">
+      <div class="product-img-wrap">
+        <img src="https://reanool.com/cdn/shop/files/DB684E32-639A-48CF-238A-D15262C4E1A7.jpg?v=1772700231&width=600" alt="Boho Backless Blouse" loading="lazy">
+        <span class="product-badge">Bestseller</span>
+        <div class="product-actions"><button class="quick-add">Quick Add</button></div>
+      </div>
+      <div class="product-info">
+        <div class="stars"><span class="star">★★★★★</span><span class="review-count">(41)</span></div>
+        <p class="product-name">Boho Collage Print Backless Tie Blouse</p>
+        <div class="product-price">$33.95</div>
+        <div class="product-colors">
+          <span class="color-dot" style="background:#C4956A"></span>
+          <span class="color-dot" style="background:#7A9FB0"></span>
+          <span class="color-dot" style="background:#8B9E7A"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-cat="tops">
+      <div class="product-img-wrap">
+        <img src="https://reanool.com/cdn/shop/files/2CDE2B81-E6C9-EFC3-1CC9-419AD086E845.jpg?v=1772700210&width=600" alt="Boho Ruffle Blouse" loading="lazy">
+        <div class="product-actions"><button class="quick-add">Quick Add</button></div>
+      </div>
+      <div class="product-info">
+        <div class="stars"><span class="star">★★★★☆</span><span class="review-count">(19)</span></div>
+        <p class="product-name">Boho Stripes Tiered Ruffle Blouse</p>
+        <div class="product-price">$33.95</div>
+        <div class="product-colors">
+          <span class="color-dot" style="background:#D4C4B0"></span>
+          <span class="color-dot" style="background:#8B6F5E"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-cat="tops">
+      <div class="product-img-wrap">
+        <img src="https://reanool.com/cdn/shop/files/E7A2EDC1-1233-85C0-C9D4-DCF4844DED29.jpg?v=1772700213&width=600" alt="Bow Back Blouse" loading="lazy">
+        <span class="product-badge new">New</span>
+        <div class="product-actions"><button class="quick-add">Quick Add</button></div>
+      </div>
+      <div class="product-info">
+        <div class="stars"><span class="star">★★★★★</span><span class="review-count">(7)</span></div>
+        <p class="product-name">Bow Back Button Placket Solid Blouse</p>
+        <div class="product-price">$33.95</div>
+        <div class="product-colors">
+          <span class="color-dot" style="background:#F9F5F0"></span>
+          <span class="color-dot" style="background:#C4956A"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-cat="bottoms">
+      <div class="product-img-wrap">
+        <img src="https://reanool.com/cdn/shop/files/FAAC19C2-FE0D-C3C8-DCF7-C65E1B3D7643.jpg?v=1772700142&width=600" alt="Bootcut Jeans" loading="lazy">
+        <div class="product-actions"><button class="quick-add">Quick Add</button></div>
+      </div>
+      <div class="product-info">
+        <div class="stars"><span class="star">★★★★★</span><span class="review-count">(55)</span></div>
+        <p class="product-name">Bootcut Full Length Pocket Black Wash Jeans</p>
+        <div class="product-price">$43.96</div>
+        <div class="product-colors">
+          <span class="color-dot" style="background:#1C1714"></span>
+          <span class="color-dot" style="background:#444441"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-cat="bottoms">
+      <div class="product-img-wrap">
+        <img src="https://reanool.com/cdn/shop/files/0AEBE344-65FD-5548-2037-4CB40BB14E0E.jpg?v=1772700170&width=600" alt="Stretchy Jeans" loading="lazy">
+        <span class="product-badge">Bestseller</span>
+        <div class="product-actions"><button class="quick-add">Quick Add</button></div>
+      </div>
+      <div class="product-info">
+        <div class="stars"><span class="star">★★★★★</span><span class="review-count">(63)</span></div>
+        <p class="product-name">Bootcut Very Stretchy High Rise Dark Wash Jeans</p>
+        <div class="product-price">$43.96</div>
+        <div class="product-colors">
+          <span class="color-dot" style="background:#2C3E6B"></span>
+          <span class="color-dot" style="background:#1C1714"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-cat="bottoms">
+      <div class="product-img-wrap">
+        <img src="https://reanool.com/cdn/shop/files/5B4A9BAB-420A-C5BA-2A26-7123A92C934B.jpg?v=1772700128&width=600" alt="Bat Motif Skirt" loading="lazy">
+        <span class="product-badge new">New</span>
+        <div class="product-actions"><button class="quick-add">Quick Add</button></div>
+      </div>
+      <div class="product-info">
+        <div class="stars"><span class="star">★★★★☆</span><span class="review-count">(11)</span></div>
+        <p class="product-name">Bat Motif A-Line Midi Skirt</p>
+        <div class="product-price">$43.96</div>
+        <div class="product-colors">
+          <span class="color-dot" style="background:#1C1714"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-cat="bottoms">
+      <div class="product-img-wrap">
+        <img src="https://reanool.com/cdn/shop/files/AB873403-F1F1-F99C-D641-324CEDDDB401.jpg?v=1772700174&width=600" alt="Boho Pants" loading="lazy">
+        <div class="product-actions"><button class="quick-add">Quick Add</button></div>
+      </div>
+      <div class="product-info">
+        <div class="stars"><span class="star">★★★★★</span><span class="review-count">(33)</span></div>
+        <p class="product-name">Boho Print Pocket Elastic Waist Pants</p>
+        <div class="product-price">$43.96</div>
+        <div class="product-colors">
+          <span class="color-dot" style="background:#C4956A"></span>
+          <span class="color-dot" style="background:#7A9FB0"></span>
+          <span class="color-dot" style="background:#8B9E7A"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-cat="bottoms">
+      <div class="product-img-wrap">
+        <img src="https://reanool.com/cdn/shop/files/152F5F9A-EA83-D6C0-C76B-89B9546065D9.jpg?v=1772700165&width=600" alt="Wide Leg Pants" loading="lazy">
+        <span class="product-badge new">New</span>
+        <div class="product-actions"><button class="quick-add">Quick Add</button></div>
+      </div>
+      <div class="product-info">
+        <div class="stars"><span class="star">★★★★★</span><span class="review-count">(29)</span></div>
+        <p class="product-name">Boho Stretchy Waist Wide-Leg Pants</p>
+        <div class="product-price">$43.96</div>
+        <div class="product-colors">
+          <span class="color-dot" style="background:#8B9E7A"></span>
+          <span class="color-dot" style="background:#C4956A"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-cat="bottoms">
+      <div class="product-img-wrap">
+        <img src="https://reanool.com/cdn/shop/files/89D962C4-2C28-E9DB-B8F9-B145E3E6D084.jpg?v=1772700164&width=600" alt="Bubble Hem Skirt" loading="lazy">
+        <div class="product-actions"><button class="quick-add">Quick Add</button></div>
+      </div>
+      <div class="product-info">
+        <div class="stars"><span class="star">★★★★☆</span><span class="review-count">(16)</span></div>
+        <p class="product-name">Bubble Hem Stretch Waist Midi Skirt</p>
+        <div class="product-price">$43.96</div>
+        <div class="product-colors">
+          <span class="color-dot" style="background:#D4A5A0"></span>
+          <span class="color-dot" style="background:#1C1714"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-cat="swim">
+      <div class="product-img-wrap">
+        <img src="https://reanool.com/cdn/shop/files/32575DFD-5AA2-A8F6-68C0-881D656D9440.jpg?v=1772700284&width=600" alt="Swim Dress" loading="lazy">
+        <span class="product-badge">Bestseller</span>
+        <div class="product-actions"><button class="quick-add">Quick Add</button></div>
+      </div>
+      <div class="product-info">
+        <div class="stars"><span class="star">★★★★★</span><span class="review-count">(38)</span></div>
+        <p class="product-name">Anti-Float Ties Boho Belted Swim Dress</p>
+        <div class="product-price">$29.37</div>
+        <div class="product-colors">
+          <span class="color-dot" style="background:#7A9FB0"></span>
+          <span class="color-dot" style="background:#8B9E7A"></span>
+          <span class="color-dot" style="background:#D4A5A0"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-cat="swim">
+      <div class="product-img-wrap">
+        <img src="https://reanool.com/cdn/shop/files/E6DF5F22-46AE-CECC-E46E-B2C714C3A918.jpg?v=1772700246&width=600" alt="Swim Dress Boho" loading="lazy">
+        <span class="product-badge new">New</span>
+        <div class="product-actions"><button class="quick-add">Quick Add</button></div>
+      </div>
+      <div class="product-info">
+        <div class="stars"><span class="star">★★★★★</span><span class="review-count">(14)</span></div>
+        <p class="product-name">Boho Print Sheer Back Adjustable Swim Dress</p>
+        <div class="product-price">$33.95</div>
+        <div class="product-colors">
+          <span class="color-dot" style="background:#C4956A"></span>
+          <span class="color-dot" style="background:#7A9FB0"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-cat="swim">
+      <div class="product-img-wrap">
+        <img src="https://reanool.com/cdn/shop/files/557138FF-872C-AAA7-DE1B-12D9910C7823.jpg?v=1772700234&width=600" alt="Floral Swim Dress" loading="lazy">
+        <div class="product-actions"><button class="quick-add">Quick Add</button></div>
+      </div>
+      <div class="product-info">
+        <div class="stars"><span class="star">★★★★☆</span><span class="review-count">(20)</span></div>
+        <p class="product-name">Breezy Floral Knotted Twist Swim Dress</p>
+        <div class="product-price">$33.95</div>
+        <div class="product-colors">
+          <span class="color-dot" style="background:#D4A5A0"></span>
+          <span class="color-dot" style="background:#8B9E7A"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- NEW ADDED PRODUCTS -->
+    <div class="product-card" data-cat="dresses">
+      <div class="product-img-wrap" style="background: linear-gradient(135deg, #EDE8DF 0%, #D4C4B0 100%); display:flex; align-items:center; justify-content:center;">
+        <img src="https://reanool.com/cdn/shop/files/9F7DC020-BCC6-D1A3-4B2A-AAE77D322A3D.jpg?v=1772700331&width=600" alt="Wrap Dress" loading="lazy" onerror="this.style.display='none'">
+        <span style="font-size:48px; opacity:0.3; position:absolute;">👗</span>
+      </div>
+      <div class="product-img-wrap">
+        <img src="https://reanool.com/cdn/shop/files/9F7DC020-BCC6-D1A3-4B2A-AAE77D322A3D.jpg?v=1772700331&width=600" alt="Knot Dress" loading="lazy">
+        <span class="product-badge new">New</span>
+        <div class="product-actions"><button class="quick-add">Quick Add</button></div>
+      </div>
+      <div class="product-info">
+        <div class="stars"><span class="star">★★★★★</span><span class="review-count">(8)</span></div>
+        <p class="product-name">Wrap-Style Boho Tie Waist Sundress</p>
+        <div class="product-price">$36.95</div>
+        <div class="product-colors">
+          <span class="color-dot" style="background:#E8D5C0"></span>
+          <span class="color-dot" style="background:#9FB5C4"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-cat="tops">
+      <div class="product-img-wrap">
+        <img src="https://reanool.com/cdn/shop/files/CBF4F53F-3C4F-04B8-A52B-F8D7D634EE49.jpg?v=1772700213&width=600" alt="Solid Blouse" loading="lazy">
+        <span class="product-badge new">New</span>
+        <div class="product-actions"><button class="quick-add">Quick Add</button></div>
+      </div>
+      <div class="product-info">
+        <div class="stars"><span class="star">★★★★★</span><span class="review-count">(5)</span></div>
+        <p class="product-name">Soft Knit Shoulder-Tie Relaxed Blouse</p>
+        <div class="product-price">$28.95</div>
+        <div class="product-colors">
+          <span class="color-dot" style="background:#F9F5F0"></span>
+          <span class="color-dot" style="background:#D4A5A0"></span>
+          <span class="color-dot" style="background:#8B9E7A"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-cat="bottoms">
+      <div class="product-img-wrap">
+        <img src="https://reanool.com/cdn/shop/files/824F0907-9AEC-FE28-917C-A1852BBB5703.jpg?v=1772700170&width=600" alt="Dark Wash Jeans" loading="lazy">
+        <span class="product-badge sale">Sale</span>
+        <div class="product-actions"><button class="quick-add">Quick Add</button></div>
+      </div>
+      <div class="product-info">
+        <div class="stars"><span class="star">★★★★★</span><span class="review-count">(44)</span></div>
+        <p class="product-name">High-Rise Dark Wash Slim Straight Jeans</p>
+        <div class="product-price"><span class="original">$52.00</span><span class="sale-price">$38.95</span></div>
+        <div class="product-colors">
+          <span class="color-dot" style="background:#2C3E6B"></span>
+          <span class="color-dot" style="background:#1C1714"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-cat="swim">
+      <div class="product-img-wrap">
+        <img src="https://reanool.com/cdn/shop/files/A705B5EC-4B54-D340-949C-47B2D301A844.jpg?v=1772700284&width=600" alt="Beach Coverup" loading="lazy">
+        <span class="product-badge new">New</span>
+        <div class="product-actions"><button class="quick-add">Quick Add</button></div>
+      </div>
+      <div class="product-info">
+        <div class="stars"><span class="star">★★★★☆</span><span class="review-count">(17)</span></div>
+        <p class="product-name">Breezy Belted Beach Cover-Up Maxi Dress</p>
+        <div class="product-price">$34.95</div>
+        <div class="product-colors">
+          <span class="color-dot" style="background:#7A9FB0"></span>
+          <span class="color-dot" style="background:#E8D5C0"></span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="load-more-wrap">
+    <a href="#" class="btn-outline">Load More Styles</a>
+  </div>
+</section>
+
+<!-- PROMO BANNER -->
+<section class="promo-banner" id="sale">
+  <img class="banner-img" src="https://reanool.com/cdn/shop/files/E6DF5F22-46AE-CECC-E46E-B2C714C3A918.jpg?v=1772700246&width=800" alt="Sale Banner">
+  <div class="banner-content">
+    <p class="banner-tag">Limited Time Offer</p>
+    <h2 class="banner-title">Up to <em>40% Off</em><br>Selected Styles</h2>
+    <p class="banner-desc">Our biggest sale of the season is here. Grab your favourite dresses, tops, and swimwear at prices that won't last. New styles added daily — don't miss out.</p>
+    <div class="countdown" id="countdown">
+      <div class="count-block"><span class="count-num" id="cd-h">08</span><div class="count-label">Hours</div></div>
+      <div class="count-block"><span class="count-num" id="cd-m">45</span><div class="count-label">Mins</div></div>
+      <div class="count-block"><span class="count-num" id="cd-s">30</span><div class="count-label">Secs</div></div>
+    </div>
+    <a href="#products-grid" class="btn-primary">Shop the Sale</a>
+  </div>
+</section>
+
+<!-- SWIMWEAR SECTION -->
+<section class="products-section" id="swimwear" style="background: #EEF4F7;">
+  <div class="section-header">
+    <p class="section-tag">Beach Ready</p>
+    <h2 class="section-title">Swim & <em>Resort Wear</em></h2>
+  </div>
+  <div class="products-grid">
+    <div class="product-card" data-cat="swim">
+      <div class="product-img-wrap">
+        <img src="https://reanool.com/cdn/shop/files/B324D311-C488-2475-FD06-D3981459EFE1.jpg?v=1772700284&width=600" alt="Swim Dress 2" loading="lazy">
+        <span class="product-badge">Bestseller</span>
+        <div class="product-actions"><button class="quick-add">Quick Add</button></div>
+      </div>
+      <div class="product-info">
+        <div class="stars"><span class="star">★★★★★</span><span class="review-count">(52)</span></div>
+        <p class="product-name">Boho Belted Swim Dress — Aqua</p>
+        <div class="product-price">$29.37</div>
+        <div class="product-colors">
+          <span class="color-dot" style="background:#7A9FB0"></span>
+          <span class="color-dot" style="background:#8B9E7A"></span>
+        </div>
+      </div>
+    </div>
+    <div class="product-card" data-cat="swim">
+      <div class="product-img-wrap">
+        <img src="https://reanool.com/cdn/shop/files/557138FF-872C-AAA7-DE1B-12D9910C7823.jpg?v=1772700234&width=600" alt="Knotted Swim" loading="lazy">
+        <span class="product-badge new">New</span>
+        <div class="product-actions"><button class="quick-add">Quick Add</button></div>
+      </div>
+      <div class="product-info">
+        <div class="stars"><span class="star">★★★★★</span><span class="review-count">(21)</span></div>
+        <p class="product-name">Knotted Twist Floral Swim Dress</p>
+        <div class="product-price">$33.95</div>
+        <div class="product-colors">
+          <span class="color-dot" style="background:#D4A5A0"></span>
+          <span class="color-dot" style="background:#8B9E7A"></span>
+        </div>
+      </div>
+    </div>
+    <div class="product-card" data-cat="swim">
+      <div class="product-img-wrap">
+        <img src="https://reanool.com/cdn/shop/files/96A143F1-5A5A-A8DC-C41F-11201AE73643.jpg?v=1772700245&width=600" alt="Sheer Swim Dress" loading="lazy">
+        <div class="product-actions"><button class="quick-add">Quick Add</button></div>
+      </div>
+      <div class="product-info">
+        <div class="stars"><span class="star">★★★★☆</span><span class="review-count">(13)</span></div>
+        <p class="product-name">Sheer Back Adjustable Buckle Swim Dress</p>
+        <div class="product-price">$33.95</div>
+        <div class="product-colors">
+          <span class="color-dot" style="background:#C4956A"></span>
+          <span class="color-dot" style="background:#7A9FB0"></span>
+        </div>
+      </div>
+    </div>
+    <div class="product-card" data-cat="swim">
+      <div class="product-img-wrap">
+        <img src="https://reanool.com/cdn/shop/files/95C02103-220A-0D90-14F6-D52917100C86.jpg?v=1772700284&width=600" alt="Resort Swimwear" loading="lazy">
+        <span class="product-badge new">New</span>
+        <div class="product-actions"><button class="quick-add">Quick Add</button></div>
+      </div>
+      <div class="product-info">
+        <div class="stars"><span class="star">★★★★★</span><span class="review-count">(6)</span></div>
+        <p class="product-name">Resort Wrap Belted Swim Cover-Up Dress</p>
+        <div class="product-price">$31.95</div>
+        <div class="product-colors">
+          <span class="color-dot" style="background:#E8D5C0"></span>
+          <span class="color-dot" style="background:#7A9FB0"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="section-header">
+    <p class="section-tag">Real Customers</p>
+    <h2 class="section-title">What Our <em>Shoppers Say</em></h2>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="review-stars"><span class="review-star">★★★★★</span></div>
+      <p class="review-text">"I ordered the Boho Floral Midi Dress in a size 2X and it fits absolutely perfectly. The fabric is so soft and the colours are vibrant — exactly like the photos. Will definitely be ordering again!"</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">JM</div>
+        <div>
+          <div class="reviewer-name">Jessica M.</div>
+          <div class="reviewer-loc">Texas, USA · Verified Purchase</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars"><span class="review-star">★★★★★</span></div>
+      <p class="review-text">"Finally a store that actually carries stylish clothes up to size 6X! The swim dress I bought was perfect for my beach vacation and I got so many compliments. The shipping was fast too."</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">AL</div>
+        <div>
+          <div class="reviewer-name">Amanda L.</div>
+          <div class="reviewer-loc">Florida, USA · Verified Purchase</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars"><span class="review-star">★★★★☆</span></div>
+      <p class="review-text">"Ordered three blouses and they all arrived quickly and well packaged. The quality is great for the price point. My favourite is the Boho Backless Tie Blouse — so unique and flattering."</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">SR</div>
+        <div>
+          <div class="reviewer-name">Sarah R.</div>
+          <div class="reviewer-loc">California, USA · Verified Purchase</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter">
+  <p class="section-tag" style="color:var(--accent)">Join the Reanool Family</p>
+  <h2 class="newsletter-title">Get <em>10% Off</em> Your First Order</h2>
+  <p class="newsletter-sub">Subscribe for exclusive deals, new arrivals, and style inspiration delivered to your inbox.</p>
+  <div class="newsletter-form">
+    <input type="email" placeholder="Your email address">
+    <button>Subscribe</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="nav-logo">Reanool</span>
+      <p class="footer-desc">Effortless, inclusive fashion for every woman. We believe style has no size limit — from XS to 6X, every piece is designed to make you feel confident and beautiful.</p>
+      <div class="footer-social">
+        <a href="#" class="social-btn">f</a>
+        <a href="#" class="social-btn">in</a>
+        <a href="#" class="social-btn">📷</a>
+        <a href="#" class="social-btn">𝕏</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <ul>
+        <li><a href="#">New Arrivals</a></li>
+        <li><a href="#">Dresses</a></li>
+        <li><a href="#">Tops & Blouses</a></li>
+        <li><a href="#">Bottoms</a></li>
+        <li><a href="#">Swimwear</a></li>
+        <li><a href="#">Sale</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Help</h4>
+      <ul>
+        <li><a href="#">Size Guide</a></li>
+        <li><a href="#">Shipping Policy</a></li>
+        <li><a href="#">Returns & Refunds</a></li>
+        <li><a href="#">Order Tracking</a></li>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">FAQ</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>About</h4>
+      <ul>
+        <li><a href="#">Our Story</a></li>
+        <li><a href="#">Sustainability</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+        <li><a href="#">Careers</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Reanool. All rights reserved.</p>
+    <div class="payment-icons">
+      <span title="Visa">💳</span>
+      <span title="Mastercard">💳</span>
+      <span title="PayPal">🅿</span>
+      <span title="Apple Pay">🍎</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Filter tabs
+  function filterProducts(cat, btn) {
+    document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('#products-grid .product-card').forEach(card => {
+      if (cat === 'all' || card.dataset.cat === cat) {
+        card.classList.remove('hidden');
+      } else {
+        card.classList.add('hidden');
+      }
+    });
+  }
+
+  // Countdown timer
+  function updateCountdown() {
+    const end = new Date();
+    end.setHours(end.getHours() + 8, end.getMinutes() + 45, end.getSeconds() + 30);
+    const stored = localStorage.getItem('reanool-sale-end');
+    const target = stored ? new Date(stored) : end;
+    if (!stored) {
+      try { localStorage.setItem('reanool-sale-end', target.toISOString()); } catch(e) {}
+    }
+    function tick() {
+      const now = new Date();
+      const diff = Math.max(0, target - now);
+      const h = Math.floor(diff / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+      document.getElementById('cd-h').textContent = String(h).padStart(2,'0');
+      document.getElementById('cd-m').textContent = String(m).padStart(2,'0');
+      document.getElementById('cd-s').textContent = String(s).padStart(2,'0');
+    }
+    tick();
+    setInterval(tick, 1000);
+  }
+  updateCountdown();
+
+  // Quick add feedback
+  document.querySelectorAll('.quick-add').forEach(btn => {
+    btn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      const orig = this.textContent;
+      this.textContent = 'Added! ✓';
+      this.style.background = '#5A8B5A';
+      setTimeout(() => {
+        this.textContent = orig;
+        this.style.background = '';
+      }, 1500);
+    });
+  });
+
+  // Newsletter
+  document.querySelector('.newsletter-form button').addEventListener('click', function() {
+    const input = document.querySelector('.newsletter-form input');
+    if (input.value.includes('@')) {
+      this.textContent = '✓ Subscribed!';
+      this.style.background = '#5A8B5A';
+      input.value = '';
+      setTimeout(() => {
+        this.textContent = 'Subscribe';
+        this.style.background = '';
+      }, 3000);
+    } else {
+      input.style.borderColor = '#B85C50';
+      setTimeout(() => input.style.borderColor = '', 2000);
+    }
+  });
+</script>
+</body>
+</html>
